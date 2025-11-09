@@ -1,23 +1,34 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import Navigation from './Navigation';
+import Home from './Home';
+import Chatbot from './ChatBot';
+import Cadastro from './Cadastro';
+import Footer from './Footer';
 import './App.css';
 
 function App() {
+  const [currentPage, setCurrentPage] = useState('home');
+
+  const renderPage = () => {
+    switch (currentPage) {
+      case 'home':
+        return <Home />;
+      case 'chatbot':
+        return <Chatbot />;
+      case 'cadastro':
+        return <Cadastro />;
+      default:
+        return <Home />;
+    }
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Navigation currentPage={currentPage} setCurrentPage={setCurrentPage} />
+      <main className="main-content">
+        {renderPage()}
+      </main>
+      <Footer />
     </div>
   );
 }
