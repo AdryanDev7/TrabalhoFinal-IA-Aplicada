@@ -28,15 +28,6 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
                             GameMaster AI
                         </button>
                     </li>
-                    <li>
-                        <button 
-                            className={`nav-item ${currentPage === 'cadastro' ? 'active' : ''}`}
-                            onClick={() => setCurrentPage('cadastro')}
-                        >
-                            <span className="nav-icon">👤</span>
-                            Cadastro
-                        </button>
-                    </li>
                 </ul>
             </div>
         </nav>

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import Navigation from './Navigation';
 import Home from './Home';
 import Chatbot from './ChatBot';
-import Cadastro from './Cadastro';
 import Footer from './Footer';
 import './App.css';
 
@@ -15,8 +14,6 @@ function App() {
         return <Home />;
       case 'chatbot':
         return <Chatbot />;
-      case 'cadastro':
-        return <Cadastro />;
       default:
         return <Home />;
     }

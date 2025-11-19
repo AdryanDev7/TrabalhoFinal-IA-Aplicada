@@ -3,7 +3,7 @@ import axios from 'axios';
 import './ChatBot.css';
 
 // ATENÇÃO: COLOQUE A SUA CHAT URL AQUI!
-const CHATBOT_URL = "http://localhost:5678/webhook/53c136fe-3e77-4709-a143-fe82746dd8b6/chat";
+const CHATBOT_URL = "http://localhost:5678/webhook/b903b4a0-565e-493f-9798-3573dff5ed2e/chat";
 
 const FAQ_QUESTIONS = [
     { question: "Quais jogos estão disponíveis?", icon: "🎮" },
@@ -40,9 +40,22 @@ const Chatbot = () => {
 
             const botResponse = response.data;
 
+            // Extrai o texto da resposta de forma inteligente
+            let responseText = '';
+            if (typeof botResponse === 'string') {
+                responseText = botResponse;
+            } else if (botResponse && typeof botResponse === 'object') {
+                // Tenta extrair de várias propriedades comuns
+                responseText = botResponse.output || botResponse.message || botResponse.text || botResponse.response || 
+                              (botResponse.data && (botResponse.data.output || botResponse.data.message)) ||
+                              JSON.stringify(botResponse);
+            } else {
+                responseText = String(botResponse);
+            }
+
             setMessages(prev => [...prev, {
                 sender: 'bot',
-                text: typeof botResponse === 'string' ? botResponse : JSON.stringify(botResponse, null, 2)
+                text: responseText
             }]);
 
         } catch (error) {
