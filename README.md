@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+# 🎮 GameZone - Catálogo Inteligente com GameMaster AI
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![Project Status](https://img.shields.io/badge/Status-Concluído-green)
+![Course](https://img.shields.io/badge/Curso-IA%20Aplicada-blue)
 
-## Available Scripts
+Este projeto foi desenvolvido como requisito para a conclusão da disciplina de **Inteligência Artificial Aplicada**. Trata-se de um catálogo de jogos interativo onde o usuário conversa com um assistente virtual (GameMaster AI) capaz de listar jogos existentes e cadastrar novos títulos em um banco de dados em tempo real.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🛠️ Tecnologias Utilizadas
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+O projeto utiliza uma arquitetura moderna integrando Front-end, Automação Low-Code, IA Generativa e Banco de Dados em Nuvem.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* **Front-end:** ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
+* **Back-end & Workflow:** ![n8n](https://img.shields.io/badge/n8n-FF6584?style=flat&logo=n8n&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
+* **Inteligência Artificial:** ![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=flat&logo=google&logoColor=white)
+* **Banco de Dados:** ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=white)
+* **Conexão:** ![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat&logo=axios&logoColor=white)
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Funcionalidades
 
-### `npm run build`
+* **💬 Chatbot Inteligente:** Um assistente com personalidade "Gamer" que entende linguagem natural.
+* **📋 Listagem de Jogos:** O usuário pode perguntar "Quais jogos estão disponíveis?" e a IA consulta o banco de dados e retorna a lista formatada.
+* **💾 Cadastro Automatizado:** O usuário pode pedir "Cadastre o jogo X, preço Y..." e a IA extrai as informações e salva no banco de dados automaticamente.
+* **🧠 Memória de Conversa:** O assistente lembra do contexto da conversa (ex: nome do jogo mencionado anteriormente).
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## ⚙️ Arquitetura do Projeto
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+O sistema funciona através da comunicação entre o cliente (React) e um workflow de automação (n8n):
 
-### `npm run eject`
+1.  **React:** Captura a mensagem do usuário e envia via API (`POST`) para o n8n.
+2.  **n8n (Webhook):** Recebe a mensagem.
+3.  **AI Agent (Gemini):** Interpreta a intenção do usuário.
+    * Se for busca: Aciona a ferramenta `Get many rows` do Supabase.
+    * Se for cadastro: Aciona a ferramenta `Create a row` do Supabase.
+4.  **Supabase:** Executa a operação no banco de dados PostgreSQL.
+5.  **Resposta:** O n8n devolve a resposta gerada pela IA para o front-end exibir.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 📦 Como Rodar o Projeto
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Pré-requisitos
+* Node.js instalado.
+* Docker Desktop instalado e rodando.
+* Conta no Supabase e no Google AI Studio.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Passo 1: Configurar o Back-end (n8n)
 
-## Learn More
+1.  Certifique-se de que o Docker está rodando.
+2.  Execute o comando para iniciar o n8n:
+    ```bash
+    docker run -it --rm --name n8n -p 5678:5678 n8nio/n8n
+    ```
+3.  Acesse `http://localhost:5678`.
+4.  Importe o arquivo de workflow `workflow-game-master.json` que está na raiz deste repositório.
+5.  Configure as credenciais dentro dos nós do n8n:
+    * **Google Gemini:** Adicione sua API Key.
+    * **Supabase:** Adicione sua URL e Service Role Secret.
+6.  Ative o workflow (Switch "Active").
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Passo 2: Configurar o Front-end (React)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+1.  Clone este repositório e entre na pasta:
+    ```bash
+    cd catalogo-de-jogos
+    ```
+2.  Instale as dependências:
+    ```bash
+    npm install
+    ```
+3.  Verifique no arquivo `src/Chatbot.js` se a constante `CHATBOT_URL` corresponde à URL do Webhook de produção do seu n8n local.
+4.  Inicie a aplicação:
+    ```bash
+    npm start
+    ```
+5.  Acesse `http://localhost:3000` no seu navegador.
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📸 Demonstração
 
-### Analyzing the Bundle Size
+*O assistente sendo capaz de cadastrar um jogo e listá-lo logo em seguida:*
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+> **Usuário:** "Cadastre o jogo Spider-Man 2, preço 250, gênero Ação."
+>
+> **GameMaster AI:** "Sucesso! 🕸️ O jogo Spider-Man 2 foi adicionado ao inventário!"
 
-### Making a Progressive Web App
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## 👨‍💻 Autor
 
-### Advanced Configuration
+**Adryan Lima**
+*Desenvolvedor FullStack em formação - Residência em TIC/Software Serratec*
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
